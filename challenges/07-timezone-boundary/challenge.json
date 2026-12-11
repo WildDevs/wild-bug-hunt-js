@@ -1,0 +1,8 @@
+{
+  "id": "07-timezone-boundary",
+  "title": "The report is one day late",
+  "level": "medium",
+  "time": "30-60 min",
+  "concepts": ["dates", "time zones", "boundaries", "reporting"],
+  "bugClass": "data"
+}

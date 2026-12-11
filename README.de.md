@@ -35,8 +35,14 @@ startet mit mindestens einem roten Test. Das ist die Übung.
 | Level | Challenge | Fokus |
 | --- | --- | --- |
 | Leicht | `01-pagination-off-by-one` | Grenzen, Arrays, Tests |
+| Leicht | `04-wrong-status-code` | HTTP, Fehler, Statuscodes |
+| Leicht | `05-duplicate-slug` | Strings, Normalisierung, Validierung |
 | Mittel | `02-cache-race` | Promises, Async, Cache |
+| Mittel | `06-retry-duplicate` | Retries, Idempotenz, Zustand |
+| Mittel | `07-timezone-boundary` | Datum, Zeitzonen, Reporting |
 | Schwer | `03-lost-update` | Nebenläufigkeit, Zustand, Atomarität |
+| Schwer | `08-partial-transaction` | Transaktionen, Rollback, Fehlerpfade |
+| Schwer | `09-auth-after-write` | Authorization, Seiteneffekte, Reihenfolge |
 
 Jede Challenge enthält:
 

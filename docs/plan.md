@@ -1,6 +1,6 @@
 # Wild Bug Hunt: Plan für v0.1
 
-Status: Entwurf zur Freigabe. Kein Code, keine Implementierung.
+Status: Freigegeben. P0 mit drei Prototyp-Challenges umgesetzt.
 
 ## 1. Ziel
 
