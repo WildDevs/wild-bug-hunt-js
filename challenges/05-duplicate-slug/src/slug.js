@@ -1,7 +1,8 @@
 export function slugify(value) {
   return value
     .trim()
-    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
 

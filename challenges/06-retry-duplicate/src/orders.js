@@ -3,7 +3,10 @@ export async function submitOrder(input, store, gateway, retries = 1) {
 
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
-      const receipt = await gateway.charge({ amount: input.amount });
+      const receipt = await gateway.charge({
+        amount: input.amount,
+        idempotencyKey: input.idempotencyKey,
+      });
       const order = {
         id: receipt.id,
         amount: input.amount,

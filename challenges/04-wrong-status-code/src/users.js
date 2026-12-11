@@ -2,7 +2,7 @@ export class ValidationError extends Error {}
 
 export function statusForError(error) {
   if (error instanceof ValidationError) {
-    return 500;
+    return 400;
   }
 
   return 500;

@@ -19,12 +19,11 @@ export class DocumentStore {
 export function updateDocument({ user, documentId, content, store }) {
   const document = store.get(documentId);
 
-  document.content = content;
-  store.save(document);
-
   if (user.role !== 'admin' && user.id !== document.ownerId) {
     throw new Error('forbidden');
   }
 
+  document.content = content;
+  store.save(document);
   return document;
 }
