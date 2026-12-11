@@ -23,6 +23,8 @@ dependency. Node.js 24 and a terminal are enough.
 Built by [Wild Devs](https://wild-devs.net). Questions and feedback are welcome
 in the [Discord](https://discord.wild-devs.net).
 
+All language tracks are listed in the [Wild Bug Hunt hub](https://git.wild-devs.net/WildDevs/wild-bug-hunt).
+
 ## Quick start
 
 ```bash
