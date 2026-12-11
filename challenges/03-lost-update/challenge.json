@@ -1,0 +1,8 @@
+{
+  "id": "03-lost-update",
+  "title": "The counter loses updates",
+  "level": "hard",
+  "time": "60-120 min",
+  "concepts": ["concurrency", "atomicity", "state", "promises"],
+  "bugClass": "concurrency"
+}

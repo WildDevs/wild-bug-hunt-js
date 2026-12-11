@@ -1,0 +1,8 @@
+{
+  "id": "02-cache-race",
+  "title": "Two requests, one load",
+  "level": "medium",
+  "time": "30-60 min",
+  "concepts": ["promises", "async", "cache", "concurrency"],
+  "bugClass": "async"
+}
