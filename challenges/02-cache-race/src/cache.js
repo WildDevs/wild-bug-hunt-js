@@ -2,6 +2,7 @@ export class ValueCache {
   constructor(loader) {
     this.loader = loader;
     this.values = new Map();
+    this.pending = new Map();
     this.loads = 0;
   }
 
@@ -10,10 +11,22 @@ export class ValueCache {
       return this.values.get(key);
     }
 
+    if (this.pending.has(key)) {
+      return this.pending.get(key);
+    }
+
     this.loads += 1;
-    const value = await this.loader(key);
-    this.values.set(key, value);
-    return value;
+    const pending = this.loader(key)
+      .then((value) => {
+        this.values.set(key, value);
+        return value;
+      })
+      .finally(() => {
+        this.pending.delete(key);
+      });
+
+    this.pending.set(key, pending);
+    return pending;
   }
 
   get loadCount() {

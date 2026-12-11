@@ -1,11 +1,17 @@
 export class Counter {
   constructor(store = new MemoryStore()) {
     this.store = store;
+    this.queue = Promise.resolve();
   }
 
-  async increment() {
-    const current = await this.store.read();
-    await this.store.write(current + 1);
+  increment() {
+    const task = this.queue.then(async () => {
+      const current = await this.store.read();
+      await this.store.write(current + 1);
+    });
+
+    this.queue = task.catch(() => {});
+    return task;
   }
 
   value() {
