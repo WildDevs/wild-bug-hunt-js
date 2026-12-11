@@ -6,6 +6,8 @@ Repariere den Code, bis die Tests grün sind.
 
 Kein Konto, keine Cloud, kein Docker. Node.js 24 und ein Terminal reichen.
 
+Alle Sprach-Tracks stehen im [Wild-Bug-Hunt-Hub](https://git.wild-devs.net/WildDevs/wild-bug-hunt).
+
 ## Schnellstart
 
 ```bash
