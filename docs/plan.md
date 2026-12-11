@@ -4,7 +4,7 @@ Status: Freigegeben. P0, P1 und P2 umgesetzt: neun Challenges, Validator, CI, Er
 
 ## 1. Ziel
 
-`wild-bug-hunt` wird eine kleine, lokale Lernwerkstatt für Debugging. Jede Challenge ist ein winziges, absichtlich kaputtes Projekt mit genau einem Bug und einem fehlschlagenden Test. Der Learner repariert das Projekt, bis die Tests grün sind.
+`wild-bug-hunt-js` wird eine kleine, lokale Lernwerkstatt für Debugging. Jede Challenge ist ein winziges, absichtlich kaputtes Projekt mit genau einem Bug und einem fehlschlagenden Test. Der Learner repariert das Projekt, bis die Tests grün sind.
 
 Das Produkt ist kein Kurs, keine Prüfungsplattform und keine Fragenbank. Es ist ein Satz von Übungsprojekten mit eingebautem Feedback.
 
@@ -62,7 +62,7 @@ Damit reicht:
 
 ```bash
 git clone <repo>
-cd wild-bug-hunt
+cd wild-bug-hunt-js
 npm run list
 npm run check -- 01-pagination-off-by-one
 ```
@@ -315,7 +315,7 @@ Nicht vor P3 starten.
 ## 12. Offene Entscheidungen
 
 E1: Repo-Ort und Sichtbarkeit
-Empfehlung: GitHub `WildDevs/wild-bug-hunt` öffentlich für Reichweite, Gitea-Kopie privat. Öffentliches Gitea nur nach ausdrücklicher Freigabe.
+Empfehlung: Gitea `WildDevs/wild-bug-hunt-js`, privat. Öffentlich nur nach ausdrücklicher Freigabe. GitHub nur, wenn ausdrücklich gewünscht.
 
 E2: Sprache
 Empfehlung: v0.1 nur JavaScript. TypeScript oder Python als separates Paket später.

@@ -1,4 +1,4 @@
-# Wild Bug Hunt
+# Wild Bug Hunt: JavaScript
 
 A local debugging playground for developers. Each challenge is a small,
 deliberately broken project with one bug and a failing test. Fix the code until
@@ -10,7 +10,7 @@ No account, no cloud, no Docker. Node.js 24 and a terminal are enough.
 
 ```bash
 git clone <repo>
-cd wild-bug-hunt
+cd wild-bug-hunt-js
 npm run list
 npm run check -- 01-pagination-off-by-one
 ```
