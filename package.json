@@ -11,7 +11,11 @@
     "list": "node scripts/bug-hunt.mjs list",
     "check": "node scripts/bug-hunt.mjs check",
     "hint": "node scripts/bug-hunt.mjs hint",
+    "result": "node scripts/bug-hunt.mjs result",
+    "share": "node scripts/bug-hunt.mjs share",
+    "solution": "node scripts/bug-hunt.mjs solution",
     "test": "node scripts/bug-hunt.mjs test",
+    "test:cli": "node --test tests/*.test.js",
     "validate": "node scripts/validate-content.mjs"
   },
   "license": "MIT"
