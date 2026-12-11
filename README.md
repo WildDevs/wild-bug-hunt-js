@@ -35,8 +35,14 @@ at least one red test. That is the exercise.
 | Level | Challenge | Focus |
 | --- | --- | --- |
 | Easy | `01-pagination-off-by-one` | boundaries, arrays, tests |
+| Easy | `04-wrong-status-code` | HTTP, errors, status codes |
+| Easy | `05-duplicate-slug` | strings, normalization, validation |
 | Medium | `02-cache-race` | promises, async, cache |
+| Medium | `06-retry-duplicate` | retries, idempotency, state |
+| Medium | `07-timezone-boundary` | dates, time zones, reporting |
 | Hard | `03-lost-update` | concurrency, state, atomicity |
+| Hard | `08-partial-transaction` | transactions, rollback, error paths |
+| Hard | `09-auth-after-write` | authorization, side effects, ordering |
 
 Each challenge contains:
 

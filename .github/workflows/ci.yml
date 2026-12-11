@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main, solutions]
+  pull_request:
+
+jobs:
+  content:
+    name: Content validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run validate
+
+  reference-solutions:
+    name: Reference solutions
+    if: github.ref == 'refs/heads/solutions'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run validate
+      - run: npm test
