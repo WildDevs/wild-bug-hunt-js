@@ -1,6 +1,6 @@
 # Wild Bug Hunt: Plan für v0.1
 
-Status: Freigegeben. P0 und P1 umgesetzt: neun Challenges, erweiterter Validator und CI.
+Status: Freigegeben. P0, P1 und P2 umgesetzt: neun Challenges, Validator, CI, Ergebnis- und Share-Tools.
 
 ## 1. Ziel
 
