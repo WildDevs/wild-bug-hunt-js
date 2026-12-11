@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 24
       - run: npm run validate
+      - run: npm run test:cli
 
   reference-solutions:
     name: Reference solutions
@@ -26,4 +27,5 @@ jobs:
         with:
           node-version: 24
       - run: npm run validate
+      - run: npm run test:cli
       - run: npm test

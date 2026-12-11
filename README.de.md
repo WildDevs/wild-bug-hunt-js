@@ -23,12 +23,35 @@ Es gibt keinen Installationsschritt. Das Projekt hat keine Runtime-Dependencies.
 npm run list                 # Challenges und lokalen Status anzeigen
 npm run check -- <slug>      # Tests einer Challenge ausführen
 npm run hint -- <slug>       # den nächsten Hinweis einblenden
+npm run result               # JSON-, Markdown- und SVG-Ergebnis schreiben
+npm run share                # kopierbaren Ergebnisblock ausgeben
+npm run solution -- <slug>   # SOLUTION.md für das Writeup anlegen
 npm test                     # alle Challenges ausführen
 npm run validate             # Struktur der Challenges prüfen
 ```
 
 `npm test` schlägt auf einem frischen Checkout absichtlich fehl. Jede Challenge
 startet mit mindestens einem roten Test. Das ist die Übung.
+
+## Ergebnis teilen
+
+`npm run result` schreibt:
+
+```text
+.bug-hunt/result.json
+.bug-hunt/result.md
+.bug-hunt/result.svg
+```
+
+Die Dateien enthalten Status, Level, verwendete Hinweise und die benötigte Zeit.
+Sie enthalten keine persönlichen Daten. Das SVG funktioniert als kleines Badge
+für ein Portfolio oder eine README.
+
+`npm run share` gibt einen kurzen Textblock für Discord oder ein Portfolio aus.
+Es wird nichts hochgeladen. `npm run solution -- <slug>` legt eine `SOLUTION.md`
+im Challenge-Ordner an, damit der Learner Root Cause, Fix und Lernpunkt
+erklären kann. Das Discord-Format steht in
+[docs/sharing.md](docs/sharing.md).
 
 ## Challenges
 

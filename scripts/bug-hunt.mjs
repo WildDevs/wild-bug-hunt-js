@@ -5,6 +5,13 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {
+  renderResultMarkdown,
+  renderResultSvg,
+  renderShare,
+  summarize,
+} from './lib/result.mjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const challengesRoot = path.join(root, 'challenges');
 const stateDir = path.join(root, '.bug-hunt');
@@ -17,6 +24,9 @@ Usage:
   npm run list
   npm run check -- <slug>
   npm run hint -- <slug>
+  npm run result
+  npm run share
+  npm run solution -- <slug>
   npm test
   npm run validate`);
 }
@@ -100,12 +110,15 @@ function statusLabel(state, slug) {
 
 function markResult(state, challenge, status, durationMs) {
   const previous = state.challenges[challenge.slug] ?? {};
+  const now = new Date().toISOString();
   state.challenges[challenge.slug] = {
     ...previous,
     status: status === 0 ? 'passed' : 'failed',
     attempts: (previous.attempts ?? 0) + 1,
     lastDurationMs: durationMs,
-    lastRunAt: new Date().toISOString(),
+    lastRunAt: now,
+    startedAt: previous.startedAt ?? now,
+    ...(status === 0 ? { completedAt: previous.completedAt ?? now } : {}),
   };
 }
 
@@ -208,8 +221,54 @@ async function hintCommand(slug) {
   state.challenges[challenge.slug] = {
     ...entry,
     hintsUsed: used + 1,
+    startedAt: entry.startedAt ?? new Date().toISOString(),
   };
   await saveState(state);
+}
+
+async function resultCommand() {
+  const [challenges, state] = await Promise.all([loadChallenges(), loadState()]);
+  const summary = summarize(challenges, state);
+  const resultJson = path.join(stateDir, 'result.json');
+  const resultMarkdown = path.join(stateDir, 'result.md');
+  const resultSvg = path.join(stateDir, 'result.svg');
+
+  await writeJson(resultJson, summary);
+  await writeFile(resultMarkdown, renderResultMarkdown(summary));
+  await writeFile(resultSvg, renderResultSvg(summary));
+
+  console.log('\nResult written:\n');
+  for (const file of [resultJson, resultMarkdown, resultSvg]) {
+    console.log(`  ${path.relative(root, file)}`);
+  }
+  console.log(`\n${summary.totals.fixed}/${summary.totals.challenges} fixed.`);
+}
+
+async function shareCommand() {
+  const [challenges, state] = await Promise.all([loadChallenges(), loadState()]);
+  console.log(`\n${renderShare(summarize(challenges, state))}\n`);
+}
+
+async function solutionCommand(slug) {
+  if (!slug) throw new Error('Missing challenge slug. Run npm run list.');
+  const challenge = await findChallenge(slug);
+  const target = path.join(challenge.directory, 'SOLUTION.md');
+
+  try {
+    await readFile(target, 'utf8');
+    console.log(`\n${path.relative(root, target)} already exists.\n`);
+    return;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+
+  const template = await readFile(path.join(root, 'docs', 'solution-template.md'), 'utf8');
+  const content = template
+    .replaceAll('{{id}}', challenge.slug)
+    .replaceAll('{{title}}', challenge.title)
+    .replaceAll('{{level}}', challenge.level);
+  await writeFile(target, content);
+  console.log(`\nCreated ${path.relative(root, target)}. Fill it in and commit it in your fork.\n`);
 }
 
 async function testCommand() {
@@ -246,6 +305,15 @@ async function main() {
       break;
     case 'hint':
       await hintCommand(argument);
+      break;
+    case 'result':
+      await resultCommand();
+      break;
+    case 'share':
+      await shareCommand();
+      break;
+    case 'solution':
+      await solutionCommand(argument);
       break;
     case 'test':
       await testCommand();

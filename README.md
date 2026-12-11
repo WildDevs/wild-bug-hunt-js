@@ -23,12 +23,33 @@ There is no install step. The project has no runtime dependencies.
 npm run list                 # show challenges and your local status
 npm run check -- <slug>      # run the tests for one challenge
 npm run hint -- <slug>       # reveal the next hint
+npm run result               # write JSON, Markdown and SVG results
+npm run share                # print a copyable result block
+npm run solution -- <slug>   # create a SOLUTION.md writeup
 npm test                     # run every challenge
 npm run validate             # check the challenge structure
 ```
 
 `npm test` is expected to fail on a fresh checkout. Every challenge starts with
 at least one red test. That is the exercise.
+
+## Share your progress
+
+`npm run result` writes:
+
+```text
+.bug-hunt/result.json
+.bug-hunt/result.md
+.bug-hunt/result.svg
+```
+
+The files contain challenge status, level, hints used and elapsed time. They
+contain no personal data. The SVG works as a small portfolio or README badge.
+
+`npm run share` prints a short text block for Discord or a portfolio. It does
+not upload anything. `npm run solution -- <slug>` creates a `SOLUTION.md` in the
+challenge folder so the learner can explain the root cause, the fix and the
+lesson. See [docs/sharing.md](docs/sharing.md) for the Discord format.
 
 ## Challenges
 
